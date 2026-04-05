@@ -30,6 +30,15 @@ export default function MenuPage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 className="button-primary"
+                href={MENU_PAGE_CONTENT.orderLink}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Order online via Wolt
+                <ExternalLink className="h-4 w-4" />
+              </a>
+              <a
+                className="button-secondary"
                 href={MENU_PAGE_CONTENT.downloadLink}
                 download
               >
@@ -53,6 +62,8 @@ export default function MenuPage() {
       <Menu
         categories={MENU_CATEGORIES}
         heading={MENU_PAGE_CONTENT.previewHeading}
+        orderOnlineHref={MENU_PAGE_CONTENT.orderLink}
+        orderOnlineLabel={MENU_PAGE_CONTENT.orderLinkLabel}
         summary="A quick scan of signature categories before the full print menu below."
         showFullMenuLink={false}
       />

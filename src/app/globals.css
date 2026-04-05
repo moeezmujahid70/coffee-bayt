@@ -167,6 +167,53 @@ button:focus-visible {
     color: var(--color-brown);
   }
 
+  .brand-logo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-logo-image {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 9999px;
+  }
+
+  .brand-wordmark {
+    color: var(--color-brown);
+    font-family: var(--font-heading), serif;
+    font-size: 1.35rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .brand-logo-link-footer {
+    min-height: 2.75rem;
+  }
+
+  .brand-lockup-footer {
+    gap: 0.85rem;
+  }
+
+  .brand-logo-image-footer {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .brand-wordmark-footer {
+    color: var(--color-warm-white);
+    font-size: 1.55rem;
+  }
+
   .hero-fade {
     background: linear-gradient(
       180deg,
@@ -174,6 +221,23 @@ button:focus-visible {
       rgba(59, 35, 20, 0.08) 56%,
       rgba(59, 35, 20, 0.22) 100%
     );
+  }
+
+  .hero-image {
+    object-position: 32% center;
+  }
+
+  .hero-description {
+    color: rgba(253, 250, 245, 0.96);
+    text-shadow: 0 2px 18px rgba(20, 11, 5, 0.28);
+  }
+
+  .hero-description-item {
+    color: rgba(253, 250, 245, 0.96);
+  }
+
+  .hero-description-separator {
+    color: var(--color-terracotta);
   }
 
   .button-secondary-light {
@@ -196,12 +260,30 @@ button:focus-visible {
     gap: 1rem;
   }
 
+  .gallery-stack {
+    display: grid;
+    gap: 1rem;
+    grid-template-rows: minmax(11.5rem, auto) auto;
+  }
+
   .gallery-primary {
-    min-height: 18rem;
+    min-height: 19rem;
   }
 
   .gallery-secondary {
-    min-height: 9rem;
+    min-height: 11.5rem;
+  }
+
+  .instagram-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background: rgba(196, 98, 45, 0.12);
+    color: var(--color-terracotta);
+    flex-shrink: 0;
   }
 
   .menu-image-frame {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Camera, MapPinned } from "lucide-react";
 import { FooterContent } from "@/lib/constants";
 
@@ -10,8 +11,17 @@ export function Footer({ content }: FooterProps) {
     <footer className="bg-brown py-12 text-white">
       <div className="section-shell flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <a className="text-3xl italic" href="#top">
-            {content.title}
+          <a className="brand-logo-link brand-logo-link-footer" href="#top">
+            <span className="brand-lockup brand-lockup-footer">
+              <Image
+                src={content.logo.path}
+                alt={content.logo.alt}
+                width={44}
+                height={44}
+                className="brand-logo-image brand-logo-image-footer"
+              />
+              <span className="brand-wordmark brand-wordmark-footer">{content.title}</span>
+            </span>
           </a>
           <p className="mt-4 max-w-xl text-sm leading-6 text-white/78">{content.tagline}</p>
           <p className="footer-note mt-4 text-xs uppercase tracking-widest">{content.locationNote}</p>

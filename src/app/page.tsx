@@ -12,6 +12,7 @@ import {
   HERO_CONTENT,
   HIGHLIGHTS,
   MENU_CATEGORIES,
+  MENU_PAGE_CONTENT,
   NAV_LINKS,
   REVIEWS_CONTENT,
   VISIT_US_CONTENT,
@@ -24,7 +25,11 @@ export default function Home() {
       <main className="bg-cream">
         <Hero content={HERO_CONTENT} navLinks={NAV_LINKS} />
         <HighlightsBar items={HIGHLIGHTS} />
-        <Menu categories={MENU_CATEGORIES} />
+        <Menu
+          categories={MENU_CATEGORIES}
+          orderOnlineHref={MENU_PAGE_CONTENT.orderLink}
+          orderOnlineLabel={MENU_PAGE_CONTENT.orderLinkLabel}
+        />
         <About content={ABOUT_CONTENT} />
         <Reviews content={REVIEWS_CONTENT} />
         <VisitUs content={VISIT_US_CONTENT} />

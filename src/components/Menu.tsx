@@ -11,6 +11,8 @@ type MenuProps = {
   categories: MenuCategory[];
   fullMenuHref?: string;
   heading?: string;
+  orderOnlineHref?: string;
+  orderOnlineLabel?: string;
   showFullMenuLink?: boolean;
   summary?: string;
 };
@@ -19,6 +21,8 @@ export function Menu({
   categories,
   fullMenuHref = "/menu",
   heading = "A menu designed for lingering.",
+  orderOnlineHref,
+  orderOnlineLabel = "Order online",
   showFullMenuLink = true,
   summary = "The layout follows the Stitch reference: generous cards, editorial spacing, and food-first imagery that can later be replaced slot by slot.",
 }: MenuProps) {
@@ -65,7 +69,7 @@ export function Menu({
             <article className="surface-card overflow-hidden" key={item.name}>
               <div className="menu-image-frame relative">
                 <Image
-                  src={`/images/placeholder-${item.image.slot}.jpg`}
+                  src={item.image.path}
                   alt={item.image.alt}
                   data-instagram-slot={item.image.slot}
                   data-replace-with={item.image.replaceWith}
@@ -82,12 +86,25 @@ export function Menu({
           ))}
         </div>
 
-        {showFullMenuLink ? (
-          <div className="mt-10 flex justify-center">
-            <Link className="button-secondary" href={fullMenuHref}>
-              See full menu
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+        {showFullMenuLink || orderOnlineHref ? (
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            {showFullMenuLink ? (
+              <Link className="button-secondary" href={fullMenuHref}>
+                See full menu
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            ) : null}
+            {orderOnlineHref ? (
+              <a
+                className="button-primary"
+                href={orderOnlineHref}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {orderOnlineLabel}
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            ) : null}
           </div>
         ) : null}
       </div>

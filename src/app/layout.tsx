@@ -17,6 +17,14 @@ export const metadata: Metadata = {
   description:
     "Coffee Bayt is a halal cafe in Nuremberg serving specialty coffee, fresh bagels, waffles, cakes, and a warm, welcoming atmosphere.",
   metadataBase: new URL("https://coffeebayt.example"),
+  icons: {
+    icon: [
+      { url: "/icon.png", sizes: "64x64", type: "image/png" },
+      { url: "/brand/logo-mark.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/icon.png"],
+  },
   openGraph: {
     title: "Coffee Bayt",
     description:

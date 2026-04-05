@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Camera } from "lucide-react";
 import Image from "next/image";
 import { AboutContent } from "@/lib/constants";
 
@@ -26,7 +26,7 @@ export function About({ content }: AboutProps) {
           <div className="gallery-grid">
             <div className="gallery-primary relative overflow-hidden rounded-xl">
               <Image
-                src={`/images/placeholder-${content.gallery[0].slot}.jpg`}
+                src={content.gallery[0].path}
                 alt={content.gallery[0].alt}
                 data-instagram-slot={content.gallery[0].slot}
                 data-replace-with={content.gallery[0].replaceWith}
@@ -35,10 +35,10 @@ export function About({ content }: AboutProps) {
                 className="object-cover"
               />
             </div>
-            <div className="grid gap-4">
+            <div className="gallery-stack">
               <div className="gallery-secondary relative overflow-hidden rounded-xl">
                 <Image
-                  src={`/images/placeholder-${content.gallery[1].slot}.jpg`}
+                  src={content.gallery[1].path}
                   alt={content.gallery[1].alt}
                   data-instagram-slot={content.gallery[1].slot}
                   data-replace-with={content.gallery[1].replaceWith}
@@ -48,7 +48,12 @@ export function About({ content }: AboutProps) {
                 />
               </div>
               <div className="rounded-xl bg-cream p-5">
-                <h3 className="text-2xl text-brown">{content.teaserTitle}</h3>
+                <div className="flex items-center gap-3">
+                  <span className="instagram-badge">
+                    <Camera className="h-4 w-4" />
+                  </span>
+                  <h3 className="text-2xl text-brown">{content.teaserTitle}</h3>
+                </div>
                 <p className="mt-3 text-sm leading-6 text-muted">{content.teaserDescription}</p>
                 <a
                   className="button-primary mt-5 w-full"

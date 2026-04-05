@@ -12,8 +12,14 @@ export type ImageSlot =
 
 export type ImageReference = {
   alt: string;
+  path: string;
   replaceWith: string;
   slot: ImageSlot;
+};
+
+export type LogoAsset = {
+  alt: string;
+  path: string;
 };
 
 export type NavLink = {
@@ -22,11 +28,14 @@ export type NavLink = {
 };
 
 export type HeroContent = {
+  brandName: string;
   eyebrow: string;
   title: string;
   description: string;
+  logo: LogoAsset;
   primaryCta: NavLink;
   secondaryCta: NavLink;
+  tertiaryCta: NavLink;
   image: ImageReference;
 };
 
@@ -53,6 +62,8 @@ export type MenuPageContent = {
   downloadLink: string;
   eyebrow: string;
   heading: string;
+  orderLink: string;
+  orderLinkLabel: string;
   pdfEmbedLink: string;
   pdfLinkLabel: string;
   previewHeading: string;
@@ -99,25 +110,35 @@ export type FooterContent = {
   copyright: string;
   googleMapsLink: string;
   instagramLink: string;
+  logo: LogoAsset;
   tagline: string;
   title: string;
   locationNote: string;
 };
 
 export const NAV_LINKS: NavLink[] = [
-  { href: "#menu", label: "Menu" },
   { href: "#about", label: "About" },
   { href: "#visit", label: "Visit" },
 ];
 
 export const HERO_CONTENT: HeroContent = {
+  brandName: "Coffee Bayt",
   eyebrow: "Coffee Bayt · Nuremberg",
   title: "Where Every Bite Feels Like Home",
   description: "Halal · Bagels · Waffles · Specialty Coffee · Nuremberg",
+  logo: {
+    alt: "Coffee Bayt logo",
+    path: "/brand/logo-transparent.png",
+  },
   primaryCta: { href: "#menu", label: "View Menu" },
   secondaryCta: { href: "#visit", label: "Find Us" },
+  tertiaryCta: {
+    href: "https://wolt.com/de/deu/nuremberg/restaurant/coffee-bayt-nuerenberg?utm_source=googlemapreserved&utm_campaign=coffee-bayt-nuerenberg&utm_content=663914ca0159cf311b346bc2&rwg_token=AFd1xnHsBtGZ6cvrpd5FUnb_AloDweptXOkFa6Le98rm0FDXT437VhFpblbpMeMXVX0fCxShm7ZOrsKfYh60akCpfhxN9uNHOw%3D%3D",
+    label: "Order Online",
+  },
   image: {
-    alt: "A warm Coffee Bayt hero scene with rich coffee and soft cafe lighting.",
+    alt: "Coffee Bayt hero image with latte art, a bagel, and the Nuremberg wordmark.",
+    path: "/photos/hero/hero.png",
     slot: "hero",
     replaceWith:
       "A hero Instagram shot of the cafe atmosphere, ideally coffee, table styling, and warm lighting.",
@@ -151,7 +172,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         name: "Istanbul Bagel",
         description: "Loaded with savoury Turkish-inspired layers and a satisfying toasted finish.",
         image: {
-          alt: "A close-up placeholder for the Istanbul bagel.",
+          alt: "An overhead photo of three Coffee Bayt bagels on parchment paper.",
+          path: "/photos/menu/bagel-istanbul.jpg",
           slot: "bagel-istanbul",
           replaceWith:
             "An Instagram photo of the Istanbul bagel, ideally plated close-up with visible fillings.",
@@ -161,10 +183,22 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         name: "Avocado Bagel",
         description: "Creamy avocado, crisp greens, and a bright finish for an easy favourite.",
         image: {
-          alt: "A placeholder image for the avocado bagel.",
+          alt: "A colorful avocado-topped brunch plate at Coffee Bayt.",
+          path: "/photos/menu/bagel-avocado.jpg",
           slot: "bagel-avocado",
           replaceWith:
             "An Instagram photo of the avocado bagel with fresh avocado texture and toppings visible.",
+        },
+      },
+      {
+        name: "Bayt Classic Bagel",
+        description: "A brunch-forward bagel built around crisp greens, fresh tomato, and a clean toasted bite.",
+        image: {
+          alt: "An overhead photo of three Coffee Bayt bagels on parchment paper.",
+          path: "/photos/menu/bagel-istanbul.jpg",
+          slot: "bagel-istanbul",
+          replaceWith:
+            "An Instagram photo of a classic Coffee Bayt bagel with visible layers and warm natural light.",
         },
       },
     ],
@@ -177,7 +211,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         name: "Bayt’s Waffle",
         description: "Golden, fluffy, and finished for a cozy brunch plate.",
         image: {
-          alt: "A placeholder image for Bayt's waffle.",
+          alt: "An overhead Coffee Bayt brunch spread with waffle, cake, and bagel plates.",
+          path: "/photos/menu/waffle-bayts.jpg",
           slot: "waffle-bayts",
           replaceWith:
             "An Instagram photo of Bayt's waffle, plated with toppings and warm cafe styling.",
@@ -188,9 +223,21 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         description: "Chocolate-forward, indulgent, and built for weekend cravings.",
         image: {
           alt: "A placeholder image for the Chocy Island waffle.",
+          path: "/photos/menu/waffle-chocy.jpg",
           slot: "waffle-chocy",
           replaceWith:
             "An Instagram photo of the Chocy Island waffle with visible chocolate sauce or toppings.",
+        },
+      },
+      {
+        name: "Strawberry Brunch Waffle",
+        description: "A lighter fruit-led plate finished with powdered sugar and a soft weekend feel.",
+        image: {
+          alt: "An overhead Coffee Bayt brunch spread with waffle and cake plates.",
+          path: "/photos/menu/waffle-bayts.jpg",
+          slot: "waffle-bayts",
+          replaceWith:
+            "An Instagram photo of a fruit-topped waffle with strawberry detail and a styled plate.",
         },
       },
     ],
@@ -204,9 +251,32 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         description: "Refreshing, creamy, and one of the most photographed drinks in the house.",
         image: {
           alt: "A placeholder image for the iced strawberry matcha drink.",
+          path: "/photos/menu/drink-matcha.jpg",
           slot: "drink-matcha",
           replaceWith:
             "An Instagram photo of the iced strawberry matcha with layered color and branded table styling.",
+        },
+      },
+      {
+        name: "Matcha Latte",
+        description: "Smooth, balanced, and designed for guests who want something mellow and vibrant.",
+        image: {
+          alt: "A placeholder image for the matcha latte card.",
+          path: "/photos/menu/drink-matcha.jpg",
+          slot: "drink-matcha",
+          replaceWith:
+            "An Instagram photo of a matcha latte, ideally cleanly styled with ceramic ware or glass.",
+        },
+      },
+      {
+        name: "House Cappuccino",
+        description: "Silky milk texture and a coffee-first finish built around Coffee Bayt's specialty beans.",
+        image: {
+          alt: "A placeholder image for the house cappuccino card.",
+          path: "/photos/menu/drink-matcha.jpg",
+          slot: "drink-matcha",
+          replaceWith:
+            "An Instagram photo of a cappuccino or latte art moment from Coffee Bayt.",
         },
       },
     ],
@@ -220,6 +290,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         description: "Soft layers with a polished finish that pairs naturally with espresso.",
         image: {
           alt: "A placeholder image for the red velvet cake slice.",
+          path: "/photos/menu/cake-redvelvet.jpg",
           slot: "cake-redvelvet",
           replaceWith:
             "An Instagram photo of the red velvet cake slice with frosting detail and plate styling.",
@@ -230,9 +301,21 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         description: "Creamy, smooth, and finished with a fruit-forward top layer.",
         image: {
           alt: "A placeholder image for the blueberry cheesecake slice.",
+          path: "/photos/menu/cake-blueberry.jpg",
           slot: "cake-blueberry",
           replaceWith:
             "An Instagram photo of the blueberry cheesecake with topping texture clearly visible.",
+        },
+      },
+      {
+        name: "Chocolate Cake Slice",
+        description: "Rich, soft, and ideal next to an afternoon coffee when you want something deeper and denser.",
+        image: {
+          alt: "A placeholder image for the chocolate cake slice.",
+          path: "/photos/menu/cake-redvelvet.jpg",
+          slot: "cake-redvelvet",
+          replaceWith:
+            "An Instagram photo of a chocolate cake slice with a glossy finish or plated detail.",
         },
       },
     ],
@@ -244,6 +327,9 @@ export const MENU_PAGE_CONTENT: MenuPageContent = {
   heading: "Browse the full Coffee Bayt menu in one dedicated place.",
   summary:
     "Use the curated sections for a quick scan, then open or download the full print menu below for the complete offering.",
+  orderLink:
+    "https://wolt.com/de/deu/nuremberg/restaurant/coffee-bayt-nuerenberg?utm_source=googlemapreserved&utm_campaign=coffee-bayt-nuerenberg&utm_content=663914ca0159cf311b346bc2&rwg_token=AFd1xnHsBtGZ6cvrpd5FUnb_AloDweptXOkFa6Le98rm0FDXT437VhFpblbpMeMXVX0fCxShm7ZOrsKfYh60akCpfhxN9uNHOw%3D%3D",
+  orderLinkLabel: "Order online via Wolt",
   previewHeading: "Curated highlights",
   pdfLinkLabel: "Download full menu PDF",
   downloadLink: "/documents/coffee-bayt-full-menu.pdf",
@@ -329,13 +415,15 @@ export const ABOUT_CONTENT: AboutContent = {
   },
   gallery: [
     {
-      alt: "A placeholder interior photo of Coffee Bayt.",
+      alt: "A wide interior view of Coffee Bayt with communal seating and warm pendant lights.",
+      path: "/photos/interior/interior-1.jpg",
       slot: "interior-1",
       replaceWith:
         "An Instagram photo of the cafe interior showing seating, warmth, or the service counter.",
     },
     {
-      alt: "A second placeholder interior or lifestyle photo from Coffee Bayt.",
+      alt: "A styled Coffee Bayt seating corner with shelves, chairs, and soft daylight.",
+      path: "/photos/interior/interior-2.jpg",
       slot: "interior-2",
       replaceWith:
         "A second Instagram photo showing either the cafe interior, staff in action, or a styled product moment.",
@@ -363,6 +451,10 @@ export const VISIT_US_CONTENT: VisitUsContent = {
 
 export const FOOTER_CONTENT: FooterContent = {
   title: "Coffee Bayt",
+  logo: {
+    alt: "Coffee Bayt logo",
+    path: "/brand/logo-transparent.png",
+  },
   tagline:
     "Handcrafted specialty coffee, halal brunch favourites, and a softer pace in central Nuremberg.",
   instagramLink: "https://www.instagram.com/coffeebayt.nuernberg",
