@@ -1,3 +1,6 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { ExternalLink, MapPinned } from "lucide-react";
 import { VisitUsContent } from "@/lib/constants";
 
@@ -6,10 +9,18 @@ type VisitUsProps = {
 };
 
 export function VisitUs({ content }: VisitUsProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section className="py-20 sm:py-24" id="visit">
       <div className="visit-grid section-shell">
-        <div className="surface-card p-6 sm:p-8">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
+          transition={reduceMotion ? undefined : { duration: 0.5, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.25 }}
+          className="surface-card p-6 sm:p-8"
+        >
           <p className="section-kicker">{content.eyebrow}</p>
           <h2 className="section-title mt-4">{content.heading}</h2>
           <p className="section-copy mt-4">{content.summary}</p>
@@ -51,9 +62,15 @@ export function VisitUs({ content }: VisitUsProps) {
             {content.directions.label}
             <ExternalLink className="h-4 w-4" />
           </a>
-        </div>
+        </motion.div>
 
-        <div className="surface-card overflow-hidden p-2">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+          whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
+          transition={reduceMotion ? undefined : { duration: 0.55, delay: 0.08, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.2 }}
+          className="surface-card overflow-hidden p-2"
+        >
           <iframe
             className="map-frame"
             loading="lazy"
@@ -61,7 +78,7 @@ export function VisitUs({ content }: VisitUsProps) {
             src={content.mapEmbedUrl}
             title="Coffee Bayt on Google Maps"
           />
-        </div>
+        </motion.div>
       </div>
     </section>
   );

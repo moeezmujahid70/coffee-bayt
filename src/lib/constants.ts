@@ -70,6 +70,18 @@ export type MenuPageContent = {
   summary: string;
 };
 
+export type VideoClip = {
+  alt: string;
+  path: string;
+};
+
+export type MotionTeaserContent = {
+  eyebrow: string;
+  heading: string;
+  summary: string;
+  clips: VideoClip[];
+};
+
 export type ReviewItem = {
   author: string;
   image: string;
@@ -162,6 +174,27 @@ export const HIGHLIGHTS: HighlightItem[] = [
     description: "Our signature bagels are built for brunch, comfort, and generous fillings.",
   },
 ];
+
+export const MOTION_TEASER_CONTENT: MotionTeaserContent = {
+  eyebrow: "A quick look inside",
+  heading: "Coffee, texture, and the pace of the room before you order.",
+  summary:
+    "A few moments from Coffee Bayt to bridge the atmosphere and the menu.",
+  clips: [
+    {
+      alt: "A short Coffee Bayt atmosphere clip from Instagram.",
+      path: "/photos/coffeebayt.nuernberg/coffeebayt.nuernberg_1653478324_2845903718432858209_23088524396_1.mp4",
+    },
+    {
+      alt: "A short Coffee Bayt product and cafe clip from Instagram.",
+      path: "/photos/coffeebayt.nuernberg/coffeebayt.nuernberg_1683806606_3100316826835203030_23088524396_1.mp4",
+    },
+    {
+      alt: "A short Coffee Bayt lifestyle clip from Instagram.",
+      path: "/photos/coffeebayt.nuernberg/coffeebayt.nuernberg_1696510916_3206887339082471940_23088524396_1.mp4",
+    },
+  ],
+};
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   {

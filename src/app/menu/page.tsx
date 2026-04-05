@@ -27,9 +27,9 @@ export default function MenuPage() {
               <p className="section-copy mt-4">{MENU_PAGE_CONTENT.summary}</p>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-end">
               <a
-                className="button-primary"
+                className="button-primary menu-action-button text-center"
                 href={MENU_PAGE_CONTENT.orderLink}
                 rel="noopener noreferrer"
                 target="_blank"
@@ -38,7 +38,7 @@ export default function MenuPage() {
                 <ExternalLink className="h-4 w-4" />
               </a>
               <a
-                className="button-secondary"
+                className="button-secondary menu-action-button text-center"
                 href={MENU_PAGE_CONTENT.downloadLink}
                 download
               >
@@ -46,7 +46,7 @@ export default function MenuPage() {
                 {MENU_PAGE_CONTENT.pdfLinkLabel}
               </a>
               <a
-                className="button-secondary"
+                className="button-secondary menu-action-button text-center"
                 href={MENU_PAGE_CONTENT.pdfEmbedLink}
                 rel="noopener noreferrer"
                 target="_blank"

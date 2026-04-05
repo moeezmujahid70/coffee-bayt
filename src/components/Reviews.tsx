@@ -11,7 +11,7 @@ export function Reviews({ content }: ReviewsProps) {
     <section className="py-20 sm:py-24">
       <div className="section-shell">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
+          <div className="section-intro-left">
             <p className="section-kicker">{content.eyebrow}</p>
             <div className="mt-4 flex items-start gap-3">
               <Star className="reviews-star h-9 w-9 fill-current sm:h-10 sm:w-10" />

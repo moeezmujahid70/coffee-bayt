@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
@@ -26,27 +26,26 @@ export function Menu({
   showFullMenuLink = true,
   summary = "The layout follows the Stitch reference: generous cards, editorial spacing, and food-first imagery that can later be replaced slot by slot.",
 }: MenuProps) {
+  const reduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<MenuCategory["id"]>(categories[0].id);
   const activeCategory = categories.find((category) => category.id === activeTab) ?? categories[0];
 
   return (
     <section className="bg-warm-white py-20 sm:py-24" id="menu">
       <div className="section-shell">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="section-intro">
           <p className="section-kicker">Our curation</p>
           <h2 className="section-title mt-4">{heading}</h2>
           <p className="section-copy mt-4">{summary}</p>
         </div>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-2 sm:gap-3">
+        <div className="menu-tabs mt-10">
           {categories.map((category) => {
             const isActive = category.id === activeTab;
 
             return (
               <button
-                className={`relative rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-widest ${
-                  isActive ? "text-white" : "text-muted hover:text-brown"
-                }`}
+                className={`menu-tab ${isActive ? "menu-tab-active text-white" : "text-muted hover:text-brown"}`}
                 key={category.id}
                 onClick={() => setActiveTab(category.id)}
                 type="button"
@@ -65,8 +64,14 @@ export function Menu({
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {activeCategory.items.map((item) => (
-            <article className="surface-card overflow-hidden" key={item.name}>
+          {activeCategory.items.map((item, index) => (
+            <motion.article
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
+              transition={reduceMotion ? undefined : { duration: 0.35, delay: index * 0.05, ease: "easeOut" }}
+              className="menu-card surface-card overflow-hidden"
+              key={item.name}
+            >
               <div className="menu-image-frame relative">
                 <Image
                   src={item.image.path}
@@ -78,16 +83,16 @@ export function Menu({
                   className="object-cover"
                 />
               </div>
-              <div className="p-6">
+              <div className="menu-card-copy">
                 <h3 className="text-2xl text-brown">{item.name}</h3>
-                <p className="mt-3 text-sm leading-6 text-muted">{item.description}</p>
+                <p className="text-sm leading-6 text-muted">{item.description}</p>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
 
         {showFullMenuLink || orderOnlineHref ? (
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="menu-actions mt-10">
             {showFullMenuLink ? (
               <Link className="button-secondary" href={fullMenuHref}>
                 See full menu
