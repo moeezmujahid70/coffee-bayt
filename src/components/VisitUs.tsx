@@ -1,0 +1,68 @@
+import { ExternalLink, MapPinned } from "lucide-react";
+import { VisitUsContent } from "@/lib/constants";
+
+type VisitUsProps = {
+  content: VisitUsContent;
+};
+
+export function VisitUs({ content }: VisitUsProps) {
+  return (
+    <section className="py-20 sm:py-24" id="visit">
+      <div className="visit-grid section-shell">
+        <div className="surface-card p-6 sm:p-8">
+          <p className="section-kicker">{content.eyebrow}</p>
+          <h2 className="section-title mt-4">{content.heading}</h2>
+          <p className="section-copy mt-4">{content.summary}</p>
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-widest text-terracotta">
+                Opening Hours
+              </h3>
+              <div className="mt-4 space-y-3">
+                {content.hours.map((entry) => (
+                  <div className="flex items-center justify-between gap-4 text-sm text-brown" key={entry.days}>
+                    <span>{entry.days}</span>
+                    <span className="font-semibold">{entry.hours}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-widest text-terracotta">
+                Address
+              </h3>
+              <div className="mt-4 space-y-2 text-sm text-brown">
+                {content.addressLines.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <a
+            className="button-primary mt-8"
+            href={content.directions.href}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <MapPinned className="h-4 w-4" />
+            {content.directions.label}
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </div>
+
+        <div className="surface-card overflow-hidden p-2">
+          <iframe
+            className="map-frame"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            src={content.mapEmbedUrl}
+            title="Coffee Bayt on Google Maps"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}

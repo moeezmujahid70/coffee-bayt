@@ -1,0 +1,69 @@
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { AboutContent } from "@/lib/constants";
+
+type AboutProps = {
+  content: AboutContent;
+};
+
+export function About({ content }: AboutProps) {
+  return (
+    <section className="bg-warm-white py-20 sm:py-24" id="about">
+      <div className="about-grid section-shell">
+        <div>
+          <p className="section-kicker">{content.eyebrow}</p>
+          <h2 className="section-title mt-4">{content.heading}</h2>
+          <div className="mt-6 space-y-5">
+            {content.body.map((paragraph) => (
+              <p className="section-copy" key={paragraph}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        <aside className="surface-card overflow-hidden p-5 sm:p-6">
+          <div className="gallery-grid">
+            <div className="gallery-primary relative overflow-hidden rounded-xl">
+              <Image
+                src={`/images/placeholder-${content.gallery[0].slot}.jpg`}
+                alt={content.gallery[0].alt}
+                data-instagram-slot={content.gallery[0].slot}
+                data-replace-with={content.gallery[0].replaceWith}
+                fill
+                sizes="(max-width: 639px) 100vw, 60vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="grid gap-4">
+              <div className="gallery-secondary relative overflow-hidden rounded-xl">
+                <Image
+                  src={`/images/placeholder-${content.gallery[1].slot}.jpg`}
+                  alt={content.gallery[1].alt}
+                  data-instagram-slot={content.gallery[1].slot}
+                  data-replace-with={content.gallery[1].replaceWith}
+                  fill
+                  sizes="(max-width: 639px) 100vw, 30vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="rounded-xl bg-cream p-5">
+                <h3 className="text-2xl text-brown">{content.teaserTitle}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">{content.teaserDescription}</p>
+                <a
+                  className="button-primary mt-5 w-full"
+                  href={content.button.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {content.button.label}
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}
