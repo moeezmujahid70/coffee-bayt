@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { MenuCategory } from "@/lib/constants";
 
 type MenuProps = {
@@ -28,7 +28,17 @@ export function Menu({
 }: MenuProps) {
   const reduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<MenuCategory["id"]>(categories[0].id);
+  const activeIndex = categories.findIndex((category) => category.id === activeTab);
   const activeCategory = categories.find((category) => category.id === activeTab) ?? categories[0];
+
+  const goToCategory = (direction: "prev" | "next") => {
+    const nextIndex =
+      direction === "next"
+        ? (activeIndex + 1) % categories.length
+        : (activeIndex - 1 + categories.length) % categories.length;
+
+    setActiveTab(categories[nextIndex].id);
+  };
 
   return (
     <section className="bg-warm-white py-20 sm:py-24" id="menu">
@@ -39,7 +49,17 @@ export function Menu({
           <p className="section-copy mt-4">{summary}</p>
         </div>
 
-        <div className="menu-tabs mt-10">
+        <div className="menu-slider-head mt-10">
+          <button
+            aria-label="Show previous menu category"
+            className="menu-slider-button"
+            onClick={() => goToCategory("prev")}
+            type="button"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <div className="menu-tabs">
           {categories.map((category) => {
             const isActive = category.id === activeTab;
 
@@ -61,6 +81,29 @@ export function Menu({
               </button>
             );
           })}
+          </div>
+
+          <button
+            aria-label="Show next menu category"
+            className="menu-slider-button"
+            onClick={() => goToCategory("next")}
+            type="button"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="menu-slider-progress" aria-hidden="true">
+          <div className="menu-slider-progress-track">
+            <motion.span
+              animate={{
+                width: `${100 / categories.length}%`,
+                x: `${activeIndex * 100}%`,
+              }}
+              className="menu-slider-progress-thumb"
+              transition={{ duration: 0.28, ease: "easeInOut" }}
+            />
+          </div>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">

@@ -30,7 +30,7 @@ export function Hero({ content, navLinks }: HeroProps) {
 
       <div className="section-shell relative z-10 flex min-h-screen flex-col">
         <header className="sticky top-0 z-20 pt-4">
-          <nav className="glass-panel flex items-center justify-between rounded-full px-5 py-3 sm:px-6">
+          <nav className="glass-panel flex items-center justify-between rounded-full px-4 py-3 sm:px-6">
             <a className="brand-logo-link" href="#top">
               <span className="brand-lockup">
                 <Image
@@ -50,34 +50,25 @@ export function Hero({ content, navLinks }: HeroProps) {
                   {link.label}
                 </a>
               ))}
-              <a className="button-primary px-5 py-2.5 text-sm" href={content.primaryCta.href}>
-                {content.primaryCta.label}
-              </a>
             </div>
-            <a
-              className="inline-flex rounded-full border border-soft bg-warm-white px-4 py-2 text-xs font-semibold uppercase tracking-widest text-brown md:hidden"
-              href="#menu"
-            >
-              Menu
-            </a>
           </nav>
         </header>
 
-        <div className="flex flex-1 items-center py-16 sm:py-20">
+        <div className="flex flex-1 items-center py-14 sm:py-20">
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: "easeOut" }}
-            className="max-w-3xl"
+            className="max-w-sm sm:max-w-3xl"
           >
             <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/14 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white backdrop-blur">
               <MapPin className="h-4 w-4" />
               {content.eyebrow}
             </span>
-            <h1 className="max-w-3xl text-5xl leading-tight text-white sm:text-7xl lg:text-8xl">
+            <h1 className="max-w-sm text-3xl leading-[1.02] text-white sm:max-w-3xl sm:text-7xl lg:text-8xl">
               {content.title}
             </h1>
-            <p className="hero-description mt-6 max-w-2xl text-base leading-7 sm:text-xl sm:leading-8">
+            <p className="hero-description mt-5 max-w-sm text-sm leading-6 sm:mt-6 sm:max-w-2xl sm:text-xl sm:leading-8">
               {content.description.split("·").map((item, index, parts) => (
                 <span className="hero-description-item" key={item.trim()}>
                   {item.trim()}
@@ -90,16 +81,16 @@ export function Hero({ content, navLinks }: HeroProps) {
                 </span>
               ))}
             </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-              <a className="button-primary" href={content.primaryCta.href}>
+            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap">
+              <a className="button-primary hero-cta" href={content.primaryCta.href}>
                 {content.primaryCta.label}
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <a className="button-secondary button-secondary-light" href={content.secondaryCta.href}>
+              <a className="button-secondary button-secondary-light hero-cta" href={content.secondaryCta.href}>
                 {content.secondaryCta.label}
               </a>
               <a
-                className="button-secondary button-secondary-light"
+                className="button-secondary button-secondary-light hero-cta"
                 href={content.tertiaryCta.href}
                 rel="noopener noreferrer"
                 target="_blank"
