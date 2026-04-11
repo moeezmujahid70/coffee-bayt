@@ -3,6 +3,7 @@
 import { ArrowRight, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { HeroContent, NavLink } from "@/lib/constants";
 
 type HeroProps = {
@@ -50,6 +51,10 @@ export function Hero({ content, navLinks }: HeroProps) {
                   {link.label}
                 </a>
               ))}
+              <LanguageSwitcher />
+            </div>
+            <div className="md:hidden">
+              <LanguageSwitcher />
             </div>
           </nav>
         </header>

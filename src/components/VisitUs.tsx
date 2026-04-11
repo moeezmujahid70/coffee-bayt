@@ -5,10 +5,18 @@ import { ExternalLink, MapPinned } from "lucide-react";
 import { VisitUsContent } from "@/lib/constants";
 
 type VisitUsProps = {
+  addressLabel?: string;
   content: VisitUsContent;
+  mapTitle?: string;
+  openingHoursLabel?: string;
 };
 
-export function VisitUs({ content }: VisitUsProps) {
+export function VisitUs({
+  addressLabel = "Address",
+  content,
+  mapTitle = "Coffee Bayt on Google Maps",
+  openingHoursLabel = "Opening Hours",
+}: VisitUsProps) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -28,7 +36,7 @@ export function VisitUs({ content }: VisitUsProps) {
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-widest text-terracotta">
-                Opening Hours
+                {openingHoursLabel}
               </h3>
               <div className="mt-4 space-y-3">
                 {content.hours.map((entry) => (
@@ -42,7 +50,7 @@ export function VisitUs({ content }: VisitUsProps) {
 
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-widest text-terracotta">
-                Address
+                {addressLabel}
               </h3>
               <div className="mt-4 space-y-2 text-sm text-brown">
                 {content.addressLines.map((line) => (
@@ -76,7 +84,7 @@ export function VisitUs({ content }: VisitUsProps) {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             src={content.mapEmbedUrl}
-            title="Coffee Bayt on Google Maps"
+            title={mapTitle}
           />
         </motion.div>
       </div>

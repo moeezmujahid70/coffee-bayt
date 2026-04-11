@@ -6,9 +6,13 @@ import { useState } from "react";
 
 type WhatsAppButtonProps = {
   href: string;
+  srLabel?: string;
 };
 
-export function WhatsAppButton({ href }: WhatsAppButtonProps) {
+export function WhatsAppButton({
+  href,
+  srLabel = "Message Coffee Bayt on WhatsApp",
+}: WhatsAppButtonProps) {
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(true);
 
@@ -44,7 +48,7 @@ export function WhatsAppButton({ href }: WhatsAppButtonProps) {
       >
         <MessageCircle className="h-6 w-6" />
       </motion.span>
-      <span className="sr-only">Message Coffee Bayt on WhatsApp</span>
+      <span className="sr-only">{srLabel}</span>
     </motion.a>
   );
 }

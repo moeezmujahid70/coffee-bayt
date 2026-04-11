@@ -30,7 +30,7 @@ export function Footer({ content }: FooterProps) {
         <div className="flex flex-col items-start gap-5 lg:items-end">
           <div className="flex items-center gap-4">
             <a
-              aria-label="Coffee Bayt on Instagram"
+              aria-label={content.instagramAriaLabel ?? "Coffee Bayt on Instagram"}
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/82 hover:border-white/35 hover:text-white"
               href={content.instagramLink}
               rel="noopener noreferrer"
@@ -39,7 +39,7 @@ export function Footer({ content }: FooterProps) {
               <Camera className="h-5 w-5" />
             </a>
             <a
-              aria-label="Coffee Bayt on Google Maps"
+              aria-label={content.googleMapsAriaLabel ?? "Coffee Bayt on Google Maps"}
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/82 hover:border-white/35 hover:text-white"
               href={content.googleMapsLink}
               rel="noopener noreferrer"

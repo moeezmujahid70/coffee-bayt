@@ -6,9 +6,13 @@ import { MotionTeaserContent } from "@/lib/constants";
 
 type MotionTeaserProps = {
   content: MotionTeaserContent;
+  exploreLabel?: string;
 };
 
-export function MotionTeaser({ content }: MotionTeaserProps) {
+export function MotionTeaser({
+  content,
+  exploreLabel = "Explore the menu",
+}: MotionTeaserProps) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -53,7 +57,7 @@ export function MotionTeaser({ content }: MotionTeaserProps) {
 
         <div className="mt-8 flex justify-center">
           <a className="button-secondary" href="#menu">
-            Explore the menu
+            {exploreLabel}
             <ArrowDown className="h-4 w-4" />
           </a>
         </div>

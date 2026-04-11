@@ -121,7 +121,9 @@ export type VisitUsContent = {
 export type FooterContent = {
   copyright: string;
   googleMapsLink: string;
+  googleMapsAriaLabel?: string;
   instagramLink: string;
+  instagramAriaLabel?: string;
   logo: LogoAsset;
   tagline: string;
   title: string;

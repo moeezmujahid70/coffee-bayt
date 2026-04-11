@@ -10,9 +10,13 @@ import { MenuCategory } from "@/lib/constants";
 type MenuProps = {
   categories: MenuCategory[];
   fullMenuHref?: string;
+  fullMenuLabel?: string;
   heading?: string;
+  kicker?: string;
+  nextCategoryLabel?: string;
   orderOnlineHref?: string;
   orderOnlineLabel?: string;
+  previousCategoryLabel?: string;
   showFullMenuLink?: boolean;
   summary?: string;
 };
@@ -20,9 +24,13 @@ type MenuProps = {
 export function Menu({
   categories,
   fullMenuHref = "/menu",
+  fullMenuLabel = "See full menu",
   heading = "A menu designed for lingering.",
+  kicker = "Our curation",
+  nextCategoryLabel = "Show next menu category",
   orderOnlineHref,
   orderOnlineLabel = "Order online",
+  previousCategoryLabel = "Show previous menu category",
   showFullMenuLink = true,
   summary = "The layout follows the Stitch reference: generous cards, editorial spacing, and food-first imagery that can later be replaced slot by slot.",
 }: MenuProps) {
@@ -44,14 +52,14 @@ export function Menu({
     <section className="bg-warm-white py-20 sm:py-24" id="menu">
       <div className="section-shell">
         <div className="section-intro">
-          <p className="section-kicker">Our curation</p>
+          <p className="section-kicker">{kicker}</p>
           <h2 className="section-title mt-4">{heading}</h2>
           <p className="section-copy mt-4">{summary}</p>
         </div>
 
         <div className="menu-slider-head mt-10">
           <button
-            aria-label="Show previous menu category"
+            aria-label={previousCategoryLabel}
             className="menu-slider-button"
             onClick={() => goToCategory("prev")}
             type="button"
@@ -84,7 +92,7 @@ export function Menu({
           </div>
 
           <button
-            aria-label="Show next menu category"
+            aria-label={nextCategoryLabel}
             className="menu-slider-button"
             onClick={() => goToCategory("next")}
             type="button"
@@ -138,7 +146,7 @@ export function Menu({
           <div className="menu-actions mt-10">
             {showFullMenuLink ? (
               <Link className="button-secondary" href={fullMenuHref}>
-                See full menu
+                {fullMenuLabel}
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             ) : null}
