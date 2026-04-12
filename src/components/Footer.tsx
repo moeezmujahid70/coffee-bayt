@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Camera, MapPinned } from "lucide-react";
+import { FooterCoffeeAnimation } from "@/components/FooterCoffeeAnimation";
 import { FooterContent } from "@/lib/constants";
 
 type FooterProps = {
@@ -9,8 +10,8 @@ type FooterProps = {
 export function Footer({ content }: FooterProps) {
   return (
     <footer className="bg-brown py-12 text-white">
-      <div className="section-shell flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <div>
+      <div className="section-shell footer-layout">
+        <div className="footer-brand-block">
           <a className="brand-logo-link brand-logo-link-footer" href="#top">
             <span className="brand-lockup brand-lockup-footer">
               <Image
@@ -27,7 +28,11 @@ export function Footer({ content }: FooterProps) {
           <p className="footer-note mt-4 text-xs uppercase tracking-widest">{content.locationNote}</p>
         </div>
 
-        <div className="flex flex-col items-start gap-5 lg:items-end">
+        <div className="footer-accent-block">
+          <FooterCoffeeAnimation />
+        </div>
+
+        <div className="footer-actions-block">
           <div className="flex items-center gap-4">
             <a
               aria-label={content.instagramAriaLabel ?? "Coffee Bayt on Instagram"}

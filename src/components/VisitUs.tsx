@@ -20,20 +20,20 @@ export function VisitUs({
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="py-20 sm:py-24" id="visit">
+    <section className="py-16 sm:py-24" id="visit">
       <div className="visit-grid section-shell">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}
           whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
           transition={reduceMotion ? undefined : { duration: 0.5, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.25 }}
-          className="surface-card p-6 sm:p-8"
+          className="surface-card p-5 sm:p-8"
         >
           <p className="section-kicker">{content.eyebrow}</p>
           <h2 className="section-title mt-4">{content.heading}</h2>
           <p className="section-copy mt-4">{content.summary}</p>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="mt-7 grid gap-5 sm:mt-8 sm:gap-6 sm:grid-cols-2">
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-widest text-terracotta">
                 {openingHoursLabel}
@@ -61,7 +61,7 @@ export function VisitUs({
           </div>
 
           <a
-            className="button-primary mt-8"
+            className="button-primary mt-7 w-full sm:mt-8 sm:w-auto"
             href={content.directions.href}
             rel="noopener noreferrer"
             target="_blank"

@@ -10,14 +10,14 @@ export function MenuPageContent() {
 
   return (
     <main className="bg-cream pb-20">
-      <section className="bg-warm-white py-16 sm:py-20">
+      <section className="bg-warm-white py-14 sm:py-20">
         <div className="section-shell">
           <Link className="menu-back-link" href={content.menuPage.backLink.href}>
             <ArrowLeft className="h-4 w-4" />
             {content.menuPage.backLink.label}
           </Link>
 
-          <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mt-6 flex flex-col gap-6 sm:mt-8 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <p className="section-kicker">{content.menuPage.eyebrow}</p>
               <h1 className="section-title mt-4">{content.menuPage.heading}</h1>
@@ -68,7 +68,7 @@ export function MenuPageContent() {
         summary={content.menuPage.previewSummary}
       />
 
-      <section className="pb-10">
+      <section className="pb-8 sm:pb-10">
         <div className="section-shell">
           <div className="surface-card p-3 sm:p-4">
             <iframe

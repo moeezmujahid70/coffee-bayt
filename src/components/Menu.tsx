@@ -49,7 +49,7 @@ export function Menu({
   };
 
   return (
-    <section className="bg-warm-white py-20 sm:py-24" id="menu">
+    <section className="bg-warm-white py-16 sm:py-24" id="menu">
       <div className="section-shell">
         <div className="section-intro">
           <p className="section-kicker">{kicker}</p>
@@ -57,7 +57,7 @@ export function Menu({
           <p className="section-copy mt-4">{summary}</p>
         </div>
 
-        <div className="menu-slider-head mt-10">
+        <div className="menu-slider-head mt-8 sm:mt-10">
           <button
             aria-label={previousCategoryLabel}
             className="menu-slider-button"
@@ -114,7 +114,7 @@ export function Menu({
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
           {activeCategory.items.map((item, index) => (
             <motion.article
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -135,7 +135,7 @@ export function Menu({
                 />
               </div>
               <div className="menu-card-copy">
-                <h3 className="text-2xl text-brown">{item.name}</h3>
+                <h3 className="text-[1.45rem] leading-tight text-brown sm:text-2xl">{item.name}</h3>
                 <p className="text-sm leading-6 text-muted">{item.description}</p>
               </div>
             </motion.article>
@@ -143,16 +143,16 @@ export function Menu({
         </div>
 
         {showFullMenuLink || orderOnlineHref ? (
-          <div className="menu-actions mt-10">
+          <div className="menu-actions mt-8 sm:mt-10">
             {showFullMenuLink ? (
-              <Link className="button-secondary" href={fullMenuHref}>
+              <Link className="button-secondary w-full sm:w-auto" href={fullMenuHref}>
                 {fullMenuLabel}
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             ) : null}
             {orderOnlineHref ? (
               <a
-                className="button-primary"
+                className="button-primary w-full sm:w-auto"
                 href={orderOnlineHref}
                 rel="noopener noreferrer"
                 target="_blank"

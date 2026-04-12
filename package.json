@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@dotlottie/player-component": "^2.7.12",
+    "@lottiefiles/dotlottie-web": "^0.70.0",
     "framer-motion": "^12.38.0",
     "i18next": "^26.0.4",
     "lucide-react": "^1.7.0",

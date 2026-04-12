@@ -16,7 +16,7 @@ export function MotionTeaser({
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-cream py-16 sm:py-20">
+    <section className="bg-cream py-14 sm:py-20">
       <div className="section-shell">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}
@@ -30,7 +30,7 @@ export function MotionTeaser({
           <p className="section-copy mt-4">{content.summary}</p>
         </motion.div>
 
-        <div className="motion-teaser-grid mt-10">
+        <div className="motion-teaser-grid mx-auto mt-8 max-w-6xl sm:mt-10">
           {content.clips.map((clip, index) => (
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 32 }}
@@ -55,8 +55,8 @@ export function MotionTeaser({
           ))}
         </div>
 
-        <div className="mt-8 flex justify-center">
-          <a className="button-secondary" href="#menu">
+        <div className="mt-7 flex justify-center sm:mt-8">
+          <a className="button-secondary w-full sm:w-auto" href="#menu">
             {exploreLabel}
             <ArrowDown className="h-4 w-4" />
           </a>

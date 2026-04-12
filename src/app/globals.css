@@ -103,21 +103,21 @@ button:focus-visible {
   }
 
   .section-shell {
-    @apply mx-auto max-w-7xl px-5 sm:px-8 lg:px-10;
+    @apply mx-auto max-w-7xl px-4 sm:px-8 lg:px-10;
   }
 
   .section-kicker {
-    @apply text-xs font-semibold uppercase tracking-widest;
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.24em] sm:text-xs sm:tracking-widest;
     color: var(--color-terracotta);
   }
 
   .section-title {
-    @apply text-4xl leading-tight sm:text-5xl lg:text-6xl;
+    @apply text-[2.15rem] leading-[0.98] tracking-[-0.03em] sm:text-5xl lg:text-6xl;
     color: var(--color-brown);
   }
 
   .section-copy {
-    @apply text-base leading-7 sm:text-lg;
+    @apply text-[0.98rem] leading-7 sm:text-lg;
     color: rgba(59, 35, 20, 0.74);
   }
 
@@ -132,7 +132,7 @@ button:focus-visible {
   }
 
   .surface-card {
-    @apply rounded-xl border;
+    @apply rounded-[1.35rem] border;
     border-color: rgba(59, 35, 20, 0.08);
     background: rgba(253, 250, 245, 0.92);
     box-shadow: var(--shadow-warm);
@@ -145,10 +145,11 @@ button:focus-visible {
   }
 
   .button-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold sm:text-base;
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold sm:min-h-[3.25rem] sm:px-6 sm:text-base;
     background: var(--color-brown);
     color: var(--color-warm-white);
     box-shadow: var(--shadow-warm);
+    cursor: pointer;
   }
 
   .button-primary:hover {
@@ -157,10 +158,11 @@ button:focus-visible {
   }
 
   .button-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border px-6 py-3 text-sm font-semibold sm:text-base;
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold sm:min-h-[3.25rem] sm:px-6 sm:text-base;
     border-color: rgba(59, 35, 20, 0.12);
     background: rgba(253, 250, 245, 0.82);
     color: var(--color-brown);
+    cursor: pointer;
   }
 
   .button-secondary:hover {
@@ -186,12 +188,12 @@ button:focus-visible {
   .brand-lockup {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   .brand-logo-image {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
     object-fit: contain;
     flex-shrink: 0;
     border-radius: 9999px;
@@ -200,7 +202,7 @@ button:focus-visible {
   .brand-wordmark {
     color: var(--color-brown);
     font-family: var(--font-heading), serif;
-    font-size: 1.1rem;
+    font-size: 1rem;
     line-height: 1;
     letter-spacing: -0.02em;
     white-space: nowrap;
@@ -252,40 +254,88 @@ button:focus-visible {
 
   .hero-cta {
     width: 100%;
+    max-width: 20rem;
+  }
+
+  .hero-solid-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .hero-copy-wrap {
+    width: 100%;
+  }
+
+  .hero-animation-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .hero-animation-shell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 12rem);
+    aspect-ratio: 1 / 1;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .hero-animation-player {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    opacity: 0.98;
+    filter: saturate(0.98) contrast(1.01);
+  }
+
+  .hero-bottom-cut {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: clamp(2.5rem, 9vw, 7rem);
+    background: var(--color-cream);
+    clip-path: polygon(0 72%, 100% 34%, 100% 100%, 0 100%);
   }
 
   .button-secondary-light {
-    border-color: rgba(255, 255, 255, 0.32);
-    background: rgba(255, 255, 255, 0.14);
-    color: var(--color-warm-white);
+    border-color: rgba(122, 76, 41, 0.16);
+    background: rgba(255, 247, 239, 0.48);
+    color: #4a2813;
   }
 
   .button-secondary-light:hover {
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 252, 247, 0.7);
   }
 
   .about-grid {
     display: grid;
-    gap: 3rem;
+    gap: 2.25rem;
   }
 
   .gallery-grid {
     display: grid;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 
   .gallery-stack {
     display: grid;
-    gap: 1rem;
-    grid-template-rows: minmax(11.5rem, auto) auto;
+    gap: 0.85rem;
+    grid-template-rows: minmax(10rem, auto) auto;
   }
 
   .gallery-primary {
-    min-height: 19rem;
+    min-height: 16rem;
   }
 
   .gallery-secondary {
-    min-height: 11.5rem;
+    min-height: 10rem;
   }
 
   .gallery-primary img,
@@ -311,7 +361,7 @@ button:focus-visible {
   }
 
   .menu-image-frame {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1.08 / 1;
   }
 
   .menu-image-frame img {
@@ -324,24 +374,31 @@ button:focus-visible {
 
   .menu-tabs {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.1rem;
+    scrollbar-width: none;
+  }
+
+  .menu-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .menu-slider-head {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
 
   .menu-slider-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
     border: 1px solid rgba(59, 35, 20, 0.1);
     border-radius: 9999px;
     background: rgba(253, 250, 245, 0.88);
@@ -358,11 +415,13 @@ button:focus-visible {
   .menu-tab {
     position: relative;
     border-radius: 9999px;
-    padding: 0.8rem 1.3rem;
-    font-size: 0.78rem;
+    flex: 0 0 auto;
+    padding: 0.7rem 1rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
   .menu-tab-active {
@@ -371,7 +430,7 @@ button:focus-visible {
 
   .menu-slider-progress {
     margin: 1rem auto 0;
-    max-width: 18rem;
+    max-width: 14rem;
   }
 
   .menu-slider-progress-track {
@@ -399,24 +458,26 @@ button:focus-visible {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.5rem;
+    gap: 0.65rem;
+    padding: 1.1rem;
   }
 
   .menu-actions {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
     gap: 0.75rem;
   }
 
   .motion-teaser-grid {
     display: grid;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 
   .motion-teaser-card {
+    position: relative;
+    aspect-ratio: 5 / 4;
     border: 1px solid rgba(59, 35, 20, 0.08);
     border-radius: 1.5rem;
     overflow: hidden;
@@ -435,7 +496,7 @@ button:focus-visible {
   .motion-teaser-video {
     display: block;
     width: 100%;
-    height: 18rem;
+    height: 100%;
     object-fit: cover;
   }
 
@@ -444,7 +505,7 @@ button:focus-visible {
     align-items: center;
     gap: 0.5rem;
     color: rgba(59, 35, 20, 0.74);
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -456,14 +517,14 @@ button:focus-visible {
 
   .menu-action-button {
     justify-content: center;
-    min-width: 13rem;
-    white-space: nowrap;
+    min-width: 0;
+    width: 100%;
   }
 
   .menu-pdf-frame {
     width: 100%;
-    height: 80vh;
-    min-height: 42rem;
+    height: 72vh;
+    min-height: 28rem;
     border: 0;
     border-radius: 0.75rem;
     background: white;
@@ -479,11 +540,11 @@ button:focus-visible {
 
   .visit-grid {
     display: grid;
-    gap: 2rem;
+    gap: 1.5rem;
   }
 
   .map-frame {
-    height: 24rem;
+    height: 20rem;
     width: 100%;
     border: 0;
     border-radius: 0.75rem;
@@ -491,6 +552,44 @@ button:focus-visible {
 
   .footer-note {
     color: rgba(255, 255, 255, 0.62);
+  }
+
+  .footer-layout {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .footer-brand-block {
+    min-width: 0;
+  }
+
+  .footer-accent-block {
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-actions-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .footer-animation-shell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 7.5rem;
+    height: 7.5rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .footer-animation-player {
+    width: 5.5rem;
+    height: 5.5rem;
   }
 
   .whatsapp-button {
@@ -504,7 +603,7 @@ button:focus-visible {
   .reviews-title {
     color: var(--color-brown);
     font-family: var(--font-heading), serif;
-    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-size: clamp(1.95rem, 9vw, 3.6rem);
     font-style: normal;
     font-weight: 500;
     letter-spacing: -0.03em;
@@ -532,13 +631,13 @@ button:focus-visible {
     border-radius: 1.5rem;
     background: var(--color-warm-white);
     box-shadow: var(--shadow-warm);
-    padding: 2rem;
+    padding: 1.35rem;
   }
 
   .testimonial-quote {
     color: rgba(59, 35, 20, 0.82);
-    font-size: 0.95rem;
-    line-height: 1.8;
+    font-size: 0.92rem;
+    line-height: 1.7;
   }
 
   .testimonial-role {
@@ -550,12 +649,87 @@ button:focus-visible {
 }
 
 @media (min-width: 640px) {
+  .hero-solid-grid {
+    gap: 2rem;
+  }
+
   .brand-wordmark {
     font-size: 1.35rem;
   }
 
   .hero-cta {
     width: auto;
+    max-width: none;
+  }
+
+  .hero-animation-shell {
+    width: min(100%, 24rem);
+  }
+
+  .gallery-grid {
+    gap: 1rem;
+  }
+
+  .gallery-stack {
+    gap: 1rem;
+    grid-template-rows: minmax(11.5rem, auto) auto;
+  }
+
+  .gallery-primary {
+    min-height: 19rem;
+  }
+
+  .gallery-secondary {
+    min-height: 11.5rem;
+  }
+
+  .menu-image-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .menu-tab {
+    padding: 0.8rem 1.3rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+  }
+
+  .menu-slider-head {
+    gap: 0.75rem;
+  }
+
+  .menu-slider-button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .menu-slider-progress {
+    max-width: 18rem;
+  }
+
+  .menu-card-copy {
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  .motion-teaser-card {
+    aspect-ratio: 1 / 1;
+  }
+
+  .visit-grid {
+    gap: 2rem;
+  }
+
+  .map-frame {
+    height: 24rem;
+  }
+
+  .testimonial-card {
+    padding: 2rem;
+  }
+
+  .testimonial-quote {
+    font-size: 0.95rem;
+    line-height: 1.8;
   }
 
   .about-grid {
@@ -564,6 +738,28 @@ button:focus-visible {
 }
 
 @media (min-width: 768px) {
+  .hero-solid-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(24rem, 1.05fr);
+    align-items: center;
+  }
+
+  .hero-copy-wrap {
+    transform: translateY(-2.5rem);
+  }
+
+  .hero-animation-wrap {
+    margin-inline: 0;
+    width: auto;
+  }
+
+  .hero-animation-shell {
+    width: min(100%, 42rem);
+  }
+
+  .hero-bottom-cut {
+    clip-path: polygon(0 58%, 100% 16%, 100% 100%, 0 100%);
+  }
+
   .menu-slider-head {
     gap: 1rem;
   }
@@ -579,12 +775,17 @@ button:focus-visible {
   }
 
   .motion-teaser-grid {
-    grid-template-columns: 1.2fr 0.9fr 0.9fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
   }
 
-  .motion-teaser-card-feature .motion-teaser-video {
-    height: 24rem;
+  .footer-layout {
+    grid-template-columns: minmax(0, 1.2fr) auto auto;
+    align-items: end;
+  }
+
+  .footer-actions-block {
+    align-items: flex-end;
   }
 }
 

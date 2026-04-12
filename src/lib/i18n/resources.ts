@@ -29,7 +29,8 @@ export const resources = {
         logoAlt: "Coffee Bayt logo",
         eyebrow: "Coffee Bayt · Nuremberg",
         title: "Where Every Bite Feels Like Home",
-        description: "Halal · Bagels · Waffles · Specialty Coffee · Nuremberg",
+        description:
+          "The feel-good cafe in the city center\nBreakfast, waffles, homemade cakes and coffee",
         primaryCtaLabel: "View Menu",
         secondaryCtaLabel: "Find Us",
         tertiaryCtaLabel: "Order Online",
@@ -435,7 +436,8 @@ export const resources = {
         logoAlt: "Coffee Bayt Logo",
         eyebrow: "Coffee Bayt · Nürnberg",
         title: "Wo sich jeder Bissen wie Zuhause anfühlt",
-        description: "Halal · Bagels · Waffeln · Specialty Coffee · Nürnberg",
+        description:
+          "Das Wohlfühl-Café in der Innenstadt\nFrühstück, Waffeln, hausgemachte Kuchen und Kaffee",
         primaryCtaLabel: "Speisekarte ansehen",
         secondaryCtaLabel: "Anfahrt",
         tertiaryCtaLabel: "Online bestellen",

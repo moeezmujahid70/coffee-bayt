@@ -25,7 +25,7 @@ export function LanguageSwitcher() {
         return (
           <button
             aria-pressed={isActive}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold tracking-[0.2em] transition-colors duration-200 ${
+            className={`min-h-10 rounded-full px-2.5 py-2 text-[0.68rem] font-semibold tracking-[0.14em] transition-colors duration-200 sm:px-3 sm:py-1.5 sm:text-xs sm:tracking-[0.2em] ${
               isActive
                 ? "bg-white text-brown"
                 : "text-white/80 hover:bg-white/10 hover:text-white"

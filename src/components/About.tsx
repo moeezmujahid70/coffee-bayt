@@ -13,7 +13,7 @@ export function About({ content }: AboutProps) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-warm-white py-20 sm:py-24" id="about">
+    <section className="bg-warm-white py-16 sm:py-24" id="about">
       <div className="about-grid section-shell">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}
@@ -23,7 +23,7 @@ export function About({ content }: AboutProps) {
         >
           <p className="section-kicker">{content.eyebrow}</p>
           <h2 className="section-title mt-4">{content.heading}</h2>
-          <div className="mt-6 space-y-5">
+          <div className="mt-5 space-y-4 sm:mt-6 sm:space-y-5">
             {content.body.map((paragraph) => (
               <p className="section-copy" key={paragraph}>
                 {paragraph}
@@ -37,7 +37,7 @@ export function About({ content }: AboutProps) {
           whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
           transition={reduceMotion ? undefined : { duration: 0.55, delay: 0.08, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.2 }}
-          className="surface-card overflow-hidden p-5 sm:p-6"
+          className="surface-card overflow-hidden p-4 sm:p-6"
         >
           <div className="gallery-grid">
             <motion.div
@@ -80,13 +80,13 @@ export function About({ content }: AboutProps) {
                 whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
                 transition={reduceMotion ? undefined : { duration: 0.48, delay: 0.12, ease: "easeOut" }}
                 viewport={{ once: true, amount: 0.35 }}
-                className="rounded-xl bg-cream p-5"
+                className="rounded-xl bg-cream p-4 sm:p-5"
               >
                 <div className="flex items-center gap-3">
                   <span className="instagram-badge">
                     <Camera className="h-4 w-4" />
                   </span>
-                  <h3 className="text-2xl text-brown">{content.teaserTitle}</h3>
+                  <h3 className="text-[1.45rem] leading-tight text-brown sm:text-2xl">{content.teaserTitle}</h3>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-muted">{content.teaserDescription}</p>
                 <a
